@@ -1,1 +1,1 @@
-Service cache, an easy-to-use Kubernetes operator that helps you cache your services
+service-cache - make k8s service cacheable more easily
