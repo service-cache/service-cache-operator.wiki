@@ -58,4 +58,4 @@ When a ServiceCache object is deleted, the operator also removes the annotations
 
 The Envoy filter is a filter of Istio Envoy proxy. It is used to intercept the requests and determine if the cacheable response should be returned, based on the configurations stored in ServiceCache resources.
 
-Read more about [service-cache Envoy Filter]()
+Read more about [envoy-cache-filter](https://github.com/service-cache/envoy-cache-filter/wiki)
