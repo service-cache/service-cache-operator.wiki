@@ -54,6 +54,8 @@ The second Kubernetes controller is used to monitor ServiceCache. Once it knows 
 
 When a ServiceCache object is deleted, the operator also removes the annotations from the related service.
 
-## Envoy filter
+## Service-cache Envoy Filter
 
-The Envoy filter is used to intercept the requests and determine if the cacheable response should be returned, based on the configurations stored in ServiceCache resources.
+The Envoy filter is a filter of Istio Envoy proxy. It is used to intercept the requests and determine if the cacheable response should be returned, based on the configurations stored in ServiceCache resources.
+
+Read more about [service-cache Envoy Filter]()
