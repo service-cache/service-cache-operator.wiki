@@ -46,11 +46,11 @@ The kubernetes operator has two controllers, each of them is used to do followin
 
 The first Kubernetes controller is used to monitor what services are to be service-cache enabled. When a service is annotated, the kubernetes controller creates a custom resource - ServiceCache for it.
 
-When a service or its annotation is deleted, the corresponding ServiceCache object is also deleted.
+When the annotations in a service are updated or deleted, its corresponding ServiceCache object is also updated and deleted.
 
 ## Custom Resource - ServiceCache
 
-The second Kubernetes controller is used to monitor ServiceCache. Once it knows a ServiceCache has been created or updated, it checks and ensures the service related to this ServiceCache is annotated.
+The second Kubernetes controller is used to monitor ServiceCache. Once it knows a ServiceCache has been created or updated, it checks and ensures the service related to this ServiceCache is annotated and synced.
 
 When a ServiceCache object is deleted, the operator also removes the annotations from the related service.
 
