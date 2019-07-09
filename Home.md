@@ -11,7 +11,7 @@ You could use different types of labels for different purposes of service cache.
 ```yaml
 metadata:
   annotations:
-    service-cache.github.io/default: true
+    service-cache.github.io/default: "true"
 ```
 
 ## Cache for only some of URIs of the service
