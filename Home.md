@@ -1,10 +1,10 @@
 Welcome to the service-cache wiki! In this wiki, you will learn how service-cache help you enhance the service performance and reduce latency by using cache.
 
-# Tagging service
+# Annotate a service
 
-When you want to enable cache for a service, what you have to do is simply adding a label for the service.
+When you want to enable cache for a service, what you have to do is simply adding annotations for the service.
 
-You could use different types of labels for different purposes of service cache.
+You are free to choose what resources of a service are cacheable.
 
 ## Cache for the whole service
 
@@ -23,7 +23,7 @@ metadata:
     service-cache.github.io/URLs: '["/foo", "/bar"]'
 ```
 
-or disabled caching by default, but allow caching for some of resources:
+or disabled caching by default, but allow caching for only some of resources:
 
 ```yaml
 metadata:
@@ -32,13 +32,13 @@ metadata:
     service-cache.github.io/URLs: '["/foo", "/bar"]'
 ```
 
-# Create Custom Resource
+# Create a ServiceCache object
 
-An alternative way to add cache for services is, create a custom resource, in this wiki, we say it 'ServiceCache'. By creating a ServiceCache resource, you tell Service Cache what service and its resources are going to be cached.
+An alternative way to add cache for a services is, create a custom resource - ServiceCache. By creating a ServiceCache resource, you tell Service Cache what service and its resources are going to be cached.
 
 # Under the hood
 
-To process above two ways of caching for services, you need to deploy a kubernetes operator. The kubernetes operator monitors services and ServiceCache and correlates them.
+To process the above two ways of caching for services, you need to deploy a kubernetes operator. The kubernetes operator monitors services and ServiceCache and correlates them.
 
 The kubernetes operator has two controllers, each of them is used to do following.
 
@@ -46,14 +46,14 @@ The kubernetes operator has two controllers, each of them is used to do followin
 
 The first Kubernetes controller is used to monitor what services are to be service-cache enabled. When a service is annotated, the kubernetes controller creates a custom resource - ServiceCache for it.
 
-When the annotations in a service are updated or deleted, its corresponding ServiceCache object is also updated and deleted.
+When the annotations in a service are updated or deleted, its corresponding ServiceCache object is also updated or deleted.
 
 ## Custom Resource - ServiceCache
 
-The second Kubernetes controller is used to monitor ServiceCache. Once it knows a ServiceCache has been created or updated, it checks and ensures the service related to this ServiceCache is annotated and synced.
+The second Kubernetes controller is used to monitor ServiceCache. Once it knows a ServiceCache has been created or updated, it checks and ensures the service related to this ServiceCache is also annotated and synced.
 
 When a ServiceCache object is deleted, the operator also removes the annotations from the related service.
 
 ## Envoy filter
 
-An Envoy filter is added to retrieve value from cache if the accessed URI is matched by annotations.
+The Envoy filter is used to intercept the requests and determine if the cacheable response should be returned, based on the configurations stored in ServiceCache resources.
